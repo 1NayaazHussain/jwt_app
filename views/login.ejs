@@ -1,58 +1,84 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <style>
-        body{
-            margin:0;
-            padding:0;
-            height: 100vh;
-        }
-        h1{
-            text-align: center;
-            padding:30px;
-        }
-        form{
-            display: flex;
-            flex-direction: column;
-            width:400px;
-            border-radius: 20px;
-            box-shadow: 0 0 10px rgba(0,0,0,0.2);
-        }
-        form input{
-            width:90%;
-            display: flex;
-            margin-left: auto;
-            margin-right: auto;
-            border: 1px solid grey;
-            padding: 20px;
-            margin-bottom: 10px;
-
-        }
-        div{
-            display: flex;
-            justify-content: center;
-            align-items: center;
-
-        }
-        .btn{
-            width: 90%;
-            background-color: crimson;
-            cursor: pointer;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — JWT Demo</title>
+  <meta name="description" content="Login to your JWT Demo account and see your token in action.">
+  <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-    <div>
-    <h1>Login</h1>
-    <form method="POST" action="/Login">
-        <input type="text" name="username" placeholder="userame" required>
-        <input type="password" name="password" placeholder="password" required>
-        <button type="submit" class="btn">Submit</button>
+  <div class="auth-page">
+    <div class="auth-card card animate-fade-up">
+      <div class="card-body">
+        <!-- Logo -->
+        <div class="auth-logo">
+          <div class="auth-logo-icon">🔐</div>
+          <h1 class="auth-title">Welcome back</h1>
+          <p class="auth-subtitle">Sign in to view your JWT token</p>
+        </div>
+
+        <!-- Message -->
+        <% if (msg && msg.includes('success') || msg && msg.includes('created') || msg && msg.includes('refreshed') || msg && msg.includes('Logged')) { %>
+          <div class="alert alert-success">✅ <%= msg %></div>
+        <% } else if (msg) { %>
+          <div class="alert alert-danger">⚠️ <%= msg %></div>
+        <% } %>
+
+        <!-- Form -->
+        <form action="/login" method="POST" id="login-form">
+          <div class="form-group">
+            <label class="form-label" for="username">Username</label>
+            <input
+              id="username"
+              class="form-control"
+              type="text"
+              name="username"
+              placeholder="Enter your username"
+              required
+              autocomplete="username"
+            >
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="password">Password</label>
+            <input
+              id="password"
+              class="form-control"
+              type="password"
+              name="password"
+              placeholder="Enter your password"
+              required
+              autocomplete="current-password"
+            >
+          </div>
+          <button type="submit" class="btn btn-primary" id="login-btn">
+            🔑 Sign In
+          </button>
         </form>
-        <p>Dont have an account ?? <a href="/register"> register</a></p>
+
+        <div class="divider-text">or</div>
+
+        <p class="text-center text-sm">
+          Don't have an account?
+          <a href="/signup" class="link">Create one</a>
+        </p>
+
+        <div class="divider"></div>
+
+        <p class="text-center text-xs text-muted">
+          <a href="/" class="link" style="font-size: 0.75rem;">← Back to home</a>
+        </p>
+      </div>
     </div>
+  </div>
+
+  <script>
+    // Show loading state on submit
+    document.getElementById('login-form').addEventListener('submit', function() {
+      const btn = document.getElementById('login-btn');
+      btn.textContent = '⏳ Signing in...';
+      btn.disabled = true;
+    });
+  </script>
 </body>
 </html>

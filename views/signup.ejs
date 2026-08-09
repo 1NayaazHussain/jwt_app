@@ -1,58 +1,98 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <style>
-        body{
-            margin:0;
-            padding:0;
-            height: 100vh;
-        }
-        h1{
-            text-align: center;
-            padding:30px;
-        }
-        form{
-            display: flex;
-            flex-direction: column;
-            width:400px;
-            border-radius: 20px;
-            box-shadow: 0 0 10px rgba(0,0,0,0.2);
-        }
-        form input{
-            width:90%;
-            display: flex;
-            margin-left: auto;
-            margin-right: auto;
-            border: 1px solid grey;
-            padding: 20px;
-            margin-bottom: 10px;
-
-        }
-        div{
-            display: flex;
-            justify-content: center;
-            align-items: center;
-
-        }
-        .btn{
-            width: 90%;
-            background-color: crimson;
-            cursor: pointer;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up — JWT Demo</title>
+  <meta name="description" content="Create your account for the JWT Demo app.">
+  <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-    <div>
-    <h1>Register</h1>
-    <form method="POST" action="/register">
-        <input type="text" name="username" placeholder="userame" required>
-        <input type="password" name="password" placeholder="password" required>
-        <button type="submit"  class="btn">create account</button>
+  <div class="auth-page">
+    <div class="auth-card card animate-fade-up">
+      <div class="card-body">
+        <!-- Logo -->
+        <div class="auth-logo">
+          <div class="auth-logo-icon">✨</div>
+          <h1 class="auth-title">Create account</h1>
+          <p class="auth-subtitle">Start your JWT journey today</p>
+        </div>
+
+        <!-- Message -->
+        <% if (msg) { %>
+          <div class="alert alert-danger">⚠️ <%= msg %></div>
+        <% } %>
+
+        <!-- Form -->
+        <form action="/signup" method="POST" id="signup-form">
+          <div class="form-group">
+            <label class="form-label" for="username">Username</label>
+            <input
+              id="username"
+              class="form-control"
+              type="text"
+              name="username"
+              placeholder="Choose a username"
+              required
+              autocomplete="username"
+              minlength="3"
+            >
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="email">Email</label>
+            <input
+              id="email"
+              class="form-control"
+              type="email"
+              name="email"
+              placeholder="your@email.com"
+              required
+              autocomplete="email"
+            >
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="password">Password</label>
+            <input
+              id="password"
+              class="form-control"
+              type="password"
+              name="password"
+              placeholder="Min 6 characters"
+              required
+              autocomplete="new-password"
+              minlength="6"
+            >
+          </div>
+          <button type="submit" class="btn btn-primary" id="signup-btn">
+            🚀 Create Account
+          </button>
         </form>
-        <p>already have an account<a href="/"></a></p>
+
+        <div class="divider-text">or</div>
+
+        <p class="text-center text-sm">
+          Already have an account?
+          <a href="/login" class="link">Sign in</a>
+        </p>
+
+        <div class="divider"></div>
+
+        <div class="card animate-fade-up-2" style="background: rgba(124,58,237,0.08); border-color: rgba(124,58,237,0.25); padding: 1rem;">
+          <p class="text-xs" style="color: #c4b5fd; line-height: 1.6;">
+            🔒 <strong>Your password</strong> is hashed with bcrypt (salt rounds: 10) before storage.
+            It's never stored in plain text.
+          </p>
+        </div>
+      </div>
     </div>
+  </div>
+
+  <script>
+    document.getElementById('signup-form').addEventListener('submit', function() {
+      const btn = document.getElementById('signup-btn');
+      btn.textContent = '⏳ Creating account...';
+      btn.disabled = true;
+    });
+  </script>
 </body>
 </html>

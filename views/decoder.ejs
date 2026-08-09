@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JWT Decoder — JWT Demo</title>
+  <meta name="description" content="Paste any JWT token to decode and inspect its header, payload and signature.">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <%- include('partials/navbar', { active: 'decoder', isLoggedIn: false }) %>
+
+  <div class="page-wrapper">
+    <div class="container">
+      <div class="page-header">
+        <h1 class="page-title">🔍 JWT <span>Decoder</span></h1>
+        <p class="page-desc">Paste any JWT to inspect its header, payload and signature</p>
+      </div>
+
+      <!-- Decoder Form -->
+      <div class="card animate-fade-up mb-3" style="margin-bottom: 1.25rem;">
+        <div class="card-body">
+          <form action="/decoder" method="POST" id="decoder-form">
+            <div class="form-group">
+              <label class="form-label" for="token-input">JWT Token</label>
+              <textarea
+                id="token-input"
+                class="form-control"
+                name="token"
+                rows="4"
+                placeholder="Paste your JWT here... eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6..."
+                style="min-height: 100px;"
+              ><%= rawToken %></textarea>
+            </div>
+            <div class="flex gap-1" style="gap: 0.75rem;">
+              <button type="submit" class="btn btn-primary" style="width: auto; min-width: 160px;">🔍 Decode Token</button>
+              <a href="/decoder" class="btn btn-ghost">Clear</a>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Error -->
+      <% if (error) { %>
+        <div class="alert alert-danger animate-fade-in">⚠️ <%= error %></div>
+      <% } %>
+
+      <!-- Results -->
+      <% if (decoded) { %>
+        <div class="animate-fade-up">
+          <!-- Status -->
+          <div class="flex items-center gap-2 mb-3" style="gap: 0.75rem; margin-bottom: 1.25rem; flex-wrap: wrap;">
+            <span class="badge <%= decoded.isExpired ? 'badge-danger' : 'badge-success' %>" style="font-size: 0.875rem; padding: 0.4rem 0.9rem;">
+              <%= decoded.isExpired ? '⏰ Token Expired' : '✅ Valid Token' %>
+            </span>
+            <span class="badge badge-purple">HS256</span>
+            <span class="text-sm text-muted">Decoded successfully (signature NOT verified — paste to /api/verify for that)</span>
+          </div>
+
+          <!-- Token visualization -->
+          <div class="card mb-3" style="margin-bottom: 1.25rem;">
+            <div class="card-header">
+              <h3 style="font-weight: 700;">Raw Token Structure</h3>
+            </div>
+            <div class="card-body">
+              <% const tParts = rawToken.split('.'); %>
+              <div class="token-display" style="font-size: 0.75rem; line-height: 2;">
+                <span class="token-header"><%= tParts[0] %></span><span class="token-dot">.</span><span class="token-payload"><%= tParts[1] %></span><span class="token-dot">.</span><span class="token-signature"><%= tParts[2] %></span>
+              </div>
+              <div class="flex mt-2" style="gap: 1.25rem; margin-top: 0.75rem; flex-wrap: wrap;">
+                <span class="text-sm" style="color: var(--jwt-header);">● Header (base64url)</span>
+                <span class="text-sm" style="color: var(--jwt-payload);">● Payload (base64url)</span>
+                <span class="text-sm" style="color: var(--jwt-signature);">● Signature (HMAC)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Decoded Parts Grid -->
+          <div class="grid-2 animate-fade-up-2">
+            <!-- Header -->
+            <div class="card">
+              <div class="card-header">
+                <div class="section-label">
+                  <span class="section-dot header"></span>
+                  <span class="section-title" style="color: var(--jwt-header);">Header</span>
+                </div>
+                <p class="text-xs text-muted">Algorithm & token type</p>
+              </div>
+              <div class="card-body" style="padding-top: 0.5rem;">
+                <pre class="code-block header-block"><%= decoded.header %></pre>
+              </div>
+            </div>
+
+            <!-- Payload -->
+            <div class="card">
+              <div class="card-header">
+                <div class="section-label">
+                  <span class="section-dot payload"></span>
+                  <span class="section-title" style="color: var(--jwt-payload);">Payload</span>
+                </div>
+                <p class="text-xs text-muted">Claims & user data</p>
+              </div>
+              <div class="card-body" style="padding-top: 0.5rem;">
+                <pre class="code-block payload-block"><%= decoded.payload %></pre>
+              </div>
+            </div>
+          </div>
+
+          <!-- Signature -->
+          <div class="card animate-fade-up-3 mt-3" style="margin-top: 1.25rem;">
+            <div class="card-header">
+              <div class="section-label">
+                <span class="section-dot signature"></span>
+                <span class="section-title" style="color: var(--jwt-signature);">Signature</span>
+              </div>
+              <p class="text-xs text-muted">Cannot be decoded — requires the secret key to verify</p>
+            </div>
+            <div class="card-body" style="padding-top: 0.5rem;">
+              <div class="code-block sig-block" style="word-break: break-all; font-size: 0.78rem;">
+                <%= decoded.signature %>
+              </div>
+              <div class="alert alert-info mt-3" style="margin-bottom: 0; margin-top: 1rem;">
+                🔒 <strong>Note:</strong> The signature can be read but not verified without the server's secret key.
+                The payload data above is <em>not encrypted</em> — anyone can decode it.
+                Only the signature proves authenticity.
+              </div>
+            </div>
+          </div>
+        </div>
+      <% } %>
+
+      <!-- Explainer when no token -->
+      <% if (!decoded && !error) { %>
+        <div class="grid-3 animate-fade-up-2" style="margin-top: 1rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));">
+          <div class="card feature-card">
+            <div class="feature-icon orange">📋</div>
+            <h3 class="feature-title">Paste Any JWT</h3>
+            <p class="feature-desc">Works with any JWT token from any source — not just this app.</p>
+          </div>
+          <div class="card feature-card">
+            <div class="feature-icon purple">🔓</div>
+            <h3 class="feature-title">Instant Decode</h3>
+            <p class="feature-desc">Header and payload are base64url encoded — no secret needed to read them.</p>
+          </div>
+          <div class="card feature-card">
+            <div class="feature-icon green">⏰</div>
+            <h3 class="feature-title">Expiry Check</h3>
+            <p class="feature-desc">Automatically checks the <code style="color: var(--jwt-payload);">exp</code> claim to tell you if the token is expired.</p>
+          </div>
+        </div>
+      <% } %>
+    </div>
+  </div>
+</body>
+</html>

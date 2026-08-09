@@ -1,28 +1,24 @@
 {
-  "name": "jwt",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "name": "jwt_app",
+  "version": "2.0.0",
+  "description": "A full-featured JWT authentication demo with beautiful dark UI",
+  "main": "app.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start":"node app.js"
+    "start": "node app.js",
+    "dev": "nodemon app.js"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "keywords": ["jwt", "authentication", "nodejs", "express"],
+  "author": "1NayaazHussain",
+  "license": "MIT",
   "type": "commonjs",
   "dependencies": {
-    "bcrpyt": "^2.0.0",
-    "bcryptjs": "^3.0.3",
-    "cookie-parser": "^1.4.7",
-    "ejs": "^6.0.1",
-    "express": "^5.2.1",
-    "js": "^0.1.0",
-    "jsonwebtoken": "^9.0.3",
-    "nodeos": "^0.0.0",
-    "server": "^1.0.42"
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.6",
+    "ejs": "^3.1.9",
+    "express": "^4.18.2",
+    "jsonwebtoken": "^9.0.2"
   },
   "devDependencies": {
-    "nodemon": "^3.1.14"
+    "nodemon": "^3.0.1"
   }
 }

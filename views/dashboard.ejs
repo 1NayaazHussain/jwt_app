@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — JWT Demo</title>
+  <meta name="description" content="Your JWT dashboard showing your current access token and its decoded components.">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <%- include('partials/navbar', { active: 'dashboard', isLoggedIn: true }) %>
+
+  <div class="page-wrapper">
+    <div class="container">
+      <!-- Page Header -->
+      <div class="page-header">
+        <h1 class="page-title">
+          <span>🚀</span> Dashboard
+        </h1>
+        <p class="page-desc">Your JWT authentication status and token details</p>
+      </div>
+
+      <!-- Stat Row -->
+      <div class="grid-3 animate-fade-up mb-3">
+        <div class="card stat-card">
+          <div class="stat-value">✓</div>
+          <div class="stat-label">Authenticated</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-value">15m</div>
+          <div class="stat-label">Token Lifetime</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-value">7d</div>
+          <div class="stat-label">Refresh Token</div>
+        </div>
+      </div>
+
+      <!-- Main Content Grid -->
+      <div class="grid-2 animate-fade-up-2">
+        <!-- User Info -->
+        <div class="card">
+          <div class="card-header">
+            <h2 style="font-weight: 700; font-size: 1.1rem;">👤 Logged In As</h2>
+          </div>
+          <div class="card-body">
+            <div class="info-row">
+              <span class="info-key">Username</span>
+              <span class="info-val" style="color: #a78bfa;"><%= user.username %></span>
+            </div>
+            <div class="info-row">
+              <span class="info-key">Email</span>
+              <span class="info-val"><%= user.email %></span>
+            </div>
+            <div class="info-row">
+              <span class="info-key">Token Issued</span>
+              <span class="info-val text-sm"><%= issuedAt %></span>
+            </div>
+            <div class="info-row">
+              <span class="info-key">Token Expires</span>
+              <span class="info-val text-sm" style="color: var(--warning)"><%= expiresAt %></span>
+            </div>
+            <div class="mt-3 flex gap-1" style="gap: 0.75rem; flex-wrap: wrap;">
+              <a href="/refresh" class="btn btn-ghost btn-sm">🔄 Refresh Token</a>
+              <a href="/profile" class="btn btn-ghost btn-sm">👤 Profile</a>
+              <a href="/logout" class="btn btn-danger btn-sm">🚪 Logout</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Token Info -->
+        <div class="card">
+          <div class="card-header">
+            <h2 style="font-weight: 700; font-size: 1.1rem;">🔑 Access Token</h2>
+            <p class="text-secondary text-sm mt-1">Your current JWT (httpOnly cookie)</p>
+          </div>
+          <div class="card-body">
+            <% const parts = rawToken.split('.'); %>
+            <div class="token-display token-glow" id="token-raw" style="font-size: 0.7rem;">
+              <button class="copy-btn" onclick="copyToken()">Copy</button>
+              <span class="token-header"><%= parts[0] %></span><span class="token-dot">.</span><span class="token-payload"><%= parts[1] %></span><span class="token-dot">.</span><span class="token-signature"><%= parts[2] %></span>
+            </div>
+            <div class="flex gap-2 mt-2" style="gap: 1rem;">
+              <span class="badge badge-purple">HS256</span>
+              <span class="badge badge-success">● Valid</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Decoded Token -->
+      <div class="card animate-fade-up-3 mt-3">
+        <div class="card-header">
+          <h2 style="font-weight: 700; font-size: 1.1rem;">🔍 Decoded Token</h2>
+          <p class="text-secondary text-sm mt-1">The three parts of your JWT decoded</p>
+        </div>
+        <div class="card-body">
+          <div class="grid-2" style="grid-template-columns: 1fr 1fr;">
+            <!-- Header -->
+            <div>
+              <div class="section-label">
+                <span class="section-dot header"></span>
+                <span class="section-title" style="color: var(--jwt-header);">Header</span>
+              </div>
+              <pre class="code-block header-block"><%= header %></pre>
+            </div>
+
+            <!-- Payload -->
+            <div>
+              <div class="section-label">
+                <span class="section-dot payload"></span>
+                <span class="section-title" style="color: var(--jwt-payload);">Payload</span>
+              </div>
+              <pre class="code-block payload-block"><%= payload %></pre>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="alert alert-info" style="margin-bottom: 0;">
+            💡 The <strong>signature</strong> is verified server-side using the secret key. It ensures the token hasn't been tampered with.
+            <a href="/decoder" class="link" style="margin-left: 0.5rem;">Try the Decoder →</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    function copyToken() {
+      const token = '<%= rawToken %>';
+      navigator.clipboard.writeText(token).then(() => {
+        const btn = document.querySelector('.copy-btn');
+        btn.textContent = 'Copied!';
+        btn.style.background = 'var(--success)';
+        btn.style.color = 'white';
+        setTimeout(() => {
+          btn.textContent = 'Copy';
+          btn.style.background = '';
+          btn.style.color = '';
+        }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>

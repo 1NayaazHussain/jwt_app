@@ -1,0 +1,18 @@
+<nav class="navbar">
+  <a href="/" class="navbar-brand">
+    <div class="brand-icon">🔐</div>
+    JWT Demo
+  </a>
+  <ul class="navbar-nav">
+    <li><a href="/" class="nav-link <%= active === 'home' ? 'active' : '' %>">Home</a></li>
+    <li><a href="/decoder" class="nav-link <%= active === 'decoder' ? 'active' : '' %>">Decoder</a></li>
+    <% if (typeof isLoggedIn !== 'undefined' && isLoggedIn) { %>
+      <li><a href="/dashboard" class="nav-link <%= active === 'dashboard' ? 'active' : '' %>">Dashboard</a></li>
+      <li><a href="/profile" class="nav-link <%= active === 'profile' ? 'active' : '' %>">Profile</a></li>
+      <li><a href="/logout" class="nav-link nav-btn">Sign Out</a></li>
+    <% } else { %>
+      <li><a href="/login" class="nav-link <%= active === 'login' ? 'active' : '' %>">Login</a></li>
+      <li><a href="/signup" class="nav-link nav-btn">Sign Up</a></li>
+    <% } %>
+  </ul>
+</nav>
