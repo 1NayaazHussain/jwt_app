@@ -98,5 +98,4 @@ jwt_app/
 - **Signature Verification**: HMAC-SHA256 with a secret key
 
 ---
-
-Built with ❤️ by [1NayaazHussain](https://github.com/1NayaazHussain)
+ [1NayaazHussain](https://github.com/1NayaazHussain)
